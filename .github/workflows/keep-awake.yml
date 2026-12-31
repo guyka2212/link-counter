@@ -1,0 +1,16 @@
+# Supabase pauses free projects that get no requests for a week. This sends one a day.
+name: Keep database awake
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: >
+          node --input-type=module -e
+          "import { rpc } from './docs/api.js'; await rpc('link_stats', { p_tokens: [] })"

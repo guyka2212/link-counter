@@ -3,10 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Short links that count devices, not clicks",
-  "engines": { "node": ">=22.13" },
-  "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server.js",
-    "test": "node --disable-warning=ExperimentalWarning --test"
-  }
+  "scripts": { "test": "node --test" }
 }
