@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="modulepreload" href="api.js">
   <link rel="modulepreload" href="links.js">
+  <link rel="modulepreload" href="main.js">
   <script type="module" src="open.js"></script>
 </head>
 <body>
@@ -28,7 +29,7 @@
     <div class="row">
       <input id="url" name="url" type="text" inputmode="url" placeholder="example.com" dir="ltr"
         autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="message">
-      <button>Shorten</button>
+      <button disabled>Shorten</button> <!-- main.js enables it once it can handle a click -->
     </div>
     <p id="message" role="status"></p>
   </form>

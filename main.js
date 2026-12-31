@@ -126,3 +126,5 @@ readHash();
 quietRefresh();
 setInterval(() => { if (!document.hidden) quietRefresh(); }, 10_000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) quietRefresh(); });
+
+$('button', form).disabled = false;
