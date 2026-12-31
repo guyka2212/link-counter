@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link Counter</title>
+  <meta name="description" content="Make a short link and see how many devices opened it.">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+<main>
+  <h1>Count the devices that open your link</h1>
+  <p class="lede">Paste a web address and send the short link instead. Each device counts once a week, however many times it opens the link.</p>
+
+  <form id="form" novalidate>
+    <label for="url">Web address</label>
+    <div class="row">
+      <input id="url" name="url" type="text" inputmode="url" placeholder="example.com" dir="ltr"
+        autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="message">
+      <button>Shorten</button>
+    </div>
+    <p id="message" role="status"></p>
+  </form>
+
+  <section id="mine" hidden>
+    <h2>Your links</h2>
+    <ul id="list"></ul>
+    <p class="note">This list is saved in this browser. To see a count on another device, open its stats link there. Don’t send the stats link to visitors: anyone who has it can see the count.</p>
+  </section>
+</main>
+
+<template id="item">
+  <li>
+    <div class="counter"><span class="digits" aria-hidden="true"></span><span class="unit"></span></div>
+    <div class="about">
+      <a class="short" target="_blank" rel="noopener"></a>
+      <span class="target" dir="ltr"></span>
+      <span class="detail"></span>
+    </div>
+    <div class="actions">
+      <button type="button" class="copy">Copy link</button>
+      <button type="button" class="quiet private">Copy stats link</button>
+    </div>
+  </li>
+</template>
+</body>
+</html>
