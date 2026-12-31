@@ -21,6 +21,13 @@
 </main>
 
 <main id="home">
+  <nav aria-label="Account">
+    <span id="who" dir="auto" hidden></span>
+    <button type="button" id="sign-out" class="quiet" hidden>Sign out</button>
+    <button type="button" id="sign-in" class="quiet" hidden>Sign in</button>
+    <button type="button" id="sign-up" hidden>Create account</button>
+  </nav>
+
   <h1>Count the devices that open your link</h1>
   <p class="lede">Paste a web address and send the short link instead. Each device counts once a week, however many times it opens the link.</p>
 
@@ -29,17 +36,33 @@
     <div class="row">
       <input id="url" name="url" type="text" inputmode="url" placeholder="example.com" dir="ltr"
         autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="message">
-      <button disabled>Shorten</button> <!-- main.js enables it once it can handle a click -->
+      <button disabled>Count</button> <!-- main.js enables it once it can handle a click -->
     </div>
     <p id="message" role="status"></p>
   </form>
 
   <section id="mine" hidden>
     <h2>Your links</h2>
+    <p id="empty" hidden>No links yet. Enter a web address above to make the first one.</p>
     <ul id="list"></ul>
-    <p class="note">This list is saved in this browser. To see a count on another device, open its stats link there. Don’t send the stats link to visitors: anyone who has it can see the count.</p>
+    <p class="note" id="note"></p>
   </section>
 </main>
+
+<dialog id="account" aria-labelledby="account-title">
+  <form id="account-form" novalidate>
+    <h2 id="account-title"></h2>
+    <p class="note" id="account-hint"></p>
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" aria-describedby="account-message">
+    <p id="account-message" class="error" role="alert"></p>
+    <button id="account-submit"></button>
+    <button type="button" class="quiet" id="account-switch"></button>
+    <button type="button" class="quiet" id="account-close">Cancel</button>
+  </form>
+</dialog>
 
 <template id="item">
   <li>

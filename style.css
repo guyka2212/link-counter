@@ -37,11 +37,22 @@ button {
   color: var(--ink); background: transparent; border: 1.5px solid var(--soft); border-radius: .6rem;
 }
 button:hover { border-color: var(--ink); }
-form button { padding-inline: 1.5rem; color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+form button:not(.quiet) { padding-inline: 1.5rem; color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 button:disabled { opacity: .6; cursor: default; }
 .quiet { border-color: transparent; color: var(--soft); font-weight: 500; }
 #message { min-height: 1.5em; margin: .5rem 0 0; }
-#message.error { color: var(--accent); font-weight: 600; }
+.error { color: var(--accent); font-weight: 600; }
+
+nav { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; min-height: 2.75rem; margin-bottom: clamp(1.5rem, 6vh, 4rem); }
+#who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+#home { padding-top: 1.25rem; }
+
+dialog { width: min(24rem, calc(100vw - 2rem)); padding: 1.5rem; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: .9rem; }
+dialog::backdrop { background: #0a120ecc; }
+dialog form { display: grid; }
+dialog h2 { margin: 0; }
+dialog label { margin-top: .75rem; }
+#account-message { min-height: 1.5em; margin: .5rem 0; }
 
 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
 li {
