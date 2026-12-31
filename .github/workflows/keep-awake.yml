@@ -13,4 +13,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: >
           node --input-type=module -e
-          "import { rpc } from './docs/api.js'; await rpc('link_stats', { p_tokens: [] })"
+          "import { rpc } from './api.js'; await rpc('link_stats', { p_tokens: [] })"

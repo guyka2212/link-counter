@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { codeFrom, isBot, normalizeUrl } from '../docs/links.js';
+import { codeFrom, isBot, normalizeUrl } from '../links.js';
 
 const HOME = 'https://me.github.io/link-counter/';
 

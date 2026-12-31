@@ -9,11 +9,11 @@ If it opens the link again after 7 days, it adds one more to the count.
 
 ## How it is hosted
 
-- **The website** is the static files in `docs/`, served by GitHub Pages
-  (Settings → Pages → Deploy from a branch → `/docs`). Pushing to that branch updates the site.
+- **The website** is the static files in the top folder, served by GitHub Pages
+  (Settings → Pages → Deploy from a branch → `/ (root)`). Pushing to that branch updates the site.
 - **Links and counts** are in the Supabase project `link-counter`. The site can only call the
   three functions in `supabase/migrations/`; it cannot read the tables. The key in
-  `docs/api.js` is a publishable key and is safe to be public.
+  `api.js` is a publishable key and is safe to be public.
 - `.github/workflows/keep-awake.yml` calls the database daily, because Supabase pauses free
   projects after a week without requests. GitHub turns scheduled workflows off after 60 days
   without a commit; turn it back on in the Actions tab.
@@ -21,7 +21,7 @@ If it opens the link again after 7 days, it adds one more to the count.
 ## Develop
 
 ```bash
-python3 -m http.server 8000 -d docs
+python3 -m http.server 8000
 ```
 
 This uses the real database. Run `npm test` for the website code. Run
